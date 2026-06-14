@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Screenplay Editor</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+<style>
+
+body{
+    font-family:Courier, monospace;
+    max-width:900px;
+    margin:auto;
+    padding:40px;
+    background:linear-gradient(135deg,#1c2228,#11161b,#1c2228);
+    color:white;
+    min-height:100vh;
+}
+
+.editor-box{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+}
+
+h1{
+    margin-bottom:25px;
+}
+
+.form-control,
+.form-select{
+    background:#13181d;
+    border:1px solid #2e343b;
+    color:white;
+    border-radius:12px;
+    padding:12px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    background:#13181d;
+    color:white;
+    border-color:#0d6efd;
+    box-shadow:none;
+}
+
+textarea{
+    font-family:Courier, monospace;
+    font-size:16px;
+    width:100%;
+    height:420px;
+    padding:15px;
+    border-radius:16px;
+    border:1px solid #2e343b;
+    resize:vertical;
+    background:#13181d;
+    color:white;
+}
+
+textarea:focus{
+    outline:none;
+    border-color:#0d6efd;
+}
+
+pre{
+    white-space:pre-wrap;
+    font-size:14px;
+    color:#d7d7d7;
+    background:#101418;
+    padding:18px;
+    border-radius:14px;
+    margin-top:20px;
+    border:1px solid rgba(255,255,255,0.06);
+}
+
+label{
+    margin-bottom:8px;
+    color:#adb5bd;
+}
+
+.btn-custom{
+    border-radius:12px;
+    padding:12px 20px;
+    font-weight:bold;
+}
+
+.small-text{
+    color:#7f8b96;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="editor-box">
+
+<h1>🎬 Screenplay Editor</h1>
+<p class="small-text mb-4">Write and save your script professionally</p>
+
+<input class="form-control mb-4"
+       type="text"
+       id="title"
+       placeholder="Story title...">
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <label>Scene Type</label>
+        <select class="form-select" id="sceneType">
+            <option value="INT.">INT.</option>
+            <option value="EXT.">EXT.</option>
+            <option value="INT/EXT.">INT/EXT.</option>
+        </select>
+    </div>
+
+    <div class="col-md-8">
+        <label>Location</label>
+        <input type="text"
+               class="form-control"
+               id="location"
+               placeholder="LIVING ROOM">
+    </div>
+
+</div>
+
+<textarea id="input"
+placeholder="Type your script here...
+
+Example:
+
+Rohan enters slowly.
+He looks at the broken window."></textarea>
+
+<pre id="output">Your formatted screenplay will appear here...</pre>
+
+<div class="mt-4 d-flex gap-3 flex-wrap">
+
+<button type="button"
+        class="btn btn-primary btn-custom"
+        onclick="saveStory()">
+        SAVE IT
+</button>
+
+<a class="btn btn-outline-light btn-custom"
+   href="/stories">
+   Back to all stories
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+async function saveStory(){
+
+    const title =
+        document.getElementById("title").value || "Untitled";
+
+    const sceneType =
+        document.getElementById("sceneType").value;
+
+    const location =
+        document.getElementById("location")
+        .value
+        .toUpperCase();
+
+    const scriptText =
+        document.getElementById("input").value;
+
+    if(!scriptText.trim()){
+        alert("Kuch likho pehle!");
+        return;
+    }
+
+    const content =
+        sceneType + " " + location + "\n\n" + scriptText;
+
+    const res = await fetch("/save_written",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            title:title,
+            content:content
+        })
+    });
+
+    const data = await res.json();
+
+    alert(data.message);
+
+    document.getElementById("output").textContent =
+        data.content;
+}
+
+</script>
+
+</body>
+</html>

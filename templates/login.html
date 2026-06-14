@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ScriptLab Login</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#1e242b,#111418,#1e242b);
+    font-family:'Courier New', monospace;
+    color:white;
+}
+
+.main-box{
+    min-height:100vh;
+}
+
+.login-card{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+}
+
+.left-panel{
+    background:linear-gradient(160deg,#161b20,#101317);
+}
+
+.feature-box{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:14px;
+    transition:0.3s;
+}
+
+.feature-box:hover{
+    border-color:#0d6efd;
+    transform:translateY(-2px);
+}
+
+.form-control{
+    background:#12171c;
+    border:1px solid #2d3339;
+    color:white;
+    border-radius:12px;
+    padding:12px;
+}
+
+.form-control:focus{
+    background:#12171c;
+    color:white;
+    border-color:#0d6efd;
+    box-shadow:none;
+}
+
+.btn-custom{
+    border-radius:12px;
+    padding:12px;
+    font-weight:bold;
+}
+
+.small-text{
+    color:#8f98a1;
+}
+
+.quote{
+    color:#5f6770;
+    font-style:italic;
+}
+
+@media(max-width:992px){
+    .left-panel{
+        display:none;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container main-box d-flex align-items-center justify-content-center py-5">
+
+<div class="row login-card w-100" style="max-width:1100px;">
+
+    <!-- LEFT SIDE -->
+    <div class="col-lg-6 left-panel p-5">
+
+        <h1 class="mb-2">🎬 ScriptLab</h1>
+        <p class="small-text mb-5"> screenplay writer</p>
+
+        <div class="feature-box p-4 mb-3">
+            <h5>🎙️ Voice to Script</h5>
+            <p class="small-text mb-0">write your script .</p>
+        </div>
+
+        <div class="feature-box p-4 mb-3">
+            <h5>✍️ Write & Format</h5>
+            <p class="small-text mb-0">Type — auto Celtx style formatting.</p>
+        </div>
+
+        <div class="feature-box p-4 mb-3">
+            <h5>📂 Save & Manage</h5>
+            <p class="small-text mb-0">all scripts one place — anytime access .</p>
+        </div>
+
+        
+
+        <p class="quote">"Every great film begins with a great script."</p>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="col-lg-6 p-5 d-flex align-items-center">
+
+        <div class="w-100">
+
+            <h1 class="mb-2">Welcome Back 🎬</h1>
+            <p class="small-text mb-4">Login to continue your creative journey</p>
+
+            {% if error %}
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form action="/" method="POST">
+
+                <input type="text" style="display:none">
+                <input type="password" style="display:none">
+
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text"
+                           name="name"
+                           class="form-control"
+                           placeholder="Enter your name"
+                           autocomplete="new-password">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Password</label>
+                    <input type="password"
+                           name="password"
+                           class="form-control"
+                           placeholder="Enter your password"
+                           autocomplete="new-password">
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary btn-custom w-100 mb-3">
+                    LOGIN
+                </button>
+
+                <a href="/register"
+                   class="btn btn-outline-light btn-custom w-100">
+                   Create an account
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ story.title }}</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+    <style>
+        /* makes screenplay look like real celtx */
+        body {
+            font-family: Courier, monospace; /* celtx uses courier font */
+            max-width: 700px; /* standard screenplay width */
+            margin: auto; /* centers the page */
+            padding: 40px;
+            background: white;
+        }
+        pre {
+            white-space: pre-wrap; /* keeps formatting intact */
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- story title -->
+    <h1>{{ story.title }}</h1>
+    <!-- story date -->
+    <p>{{ story.date }}</p>
+    <!-- pre tag keeps all spacing and formatting exactly as saved -->
+    <pre>{{ story.content }}</pre>
+
+    <!-- back button -->
+    <a class="btn btn-primary" href="/stories">Back to all stories</a>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

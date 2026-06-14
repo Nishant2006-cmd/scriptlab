@@ -1,0 +1,16 @@
+/* centers whole page */
+body {
+    font-family: Courier, monospace;
+   
+}
+
+/* makes output look like screenplay */
+#output {
+    white-space: pre-wrap;
+    font-size: 14px;
+    border: 1px solid rgba(101, 88, 88, 0.647);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    min-height: 200px;
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Stories</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+
+<body data-bs-theme="dark">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Script Recorder</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                     <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/logout">logout</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/stories">All stories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://youtu.be/-3uO0Qqfklo?si=9gR-arFaqpNN5eg0" target="_blank">Tutorial</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/write">write_script</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <!-- heading -->
+        <div class="mt-5">
+            <h1>Saved Stories 📖</h1>
+            <p>Total stories: {{ stories|length }}</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 mt-5">
+            <!-- loops through all stories from database -->
+            {% for story in stories %}
+            <!-- each story card -->
+            <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <!-- story title -->
+                    <h2 class="card-title">{{ story.title or "Untitled Story" }}</h2>
+                    <!-- story date -->
+                    <p>{{ story.date }}</p>
+                    <!-- button to view full story -->
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a class="btn btn-primary" href="/story/{{ story.id }}">View Story</a>
+
+                        <!-- delete button -->
+                        <form action="/delete/{{ story.id }}" method="POST" style="display:inline;">
+                            <button class="btn btn-danger" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+        <div class="mt-5 mb-5">
+            <a class="btn btn-info" href="/">Back to home</a>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

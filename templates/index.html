@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Voice Story App</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#1c2228,#11161b,#1c2228);
+    min-height:100vh;
+    color:white;
+    font-family:Courier, monospace;
+}
+
+.main-box{
+    max-width:800px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.card-box{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+}
+
+#output{
+    background:#101418;
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:14px;
+    padding:18px;
+    min-height:180px;
+    white-space:pre-wrap;
+    margin-top:20px;
+}
+
+.form-control{
+    background:#13181d;
+    border:1px solid #2e343b;
+    color:white;
+}
+
+.form-control:focus{
+    background:#13181d;
+    color:white;
+    border-color:#0d6efd;
+    box-shadow:none;
+}
+
+.btn{
+    border-radius:12px;
+}
+
+</style>
+</head>
+
+<body data-bs-theme="dark">
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+<div class="container-fluid">
+
+<a class="navbar-brand" href="#">🎬 Script Recorder</a>
+
+<button class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+
+<ul class="navbar-nav me-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="/index">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/stories">All Stories</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/write">Write Script</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/logout">Logout</a>
+</li>
+
+</ul>
+
+</div>
+</div>
+</nav>
+
+<div class="main-box">
+
+<div class="card-box">
+
+<h1 class="mb-3">🎙️ Story App</h1>
+<p class="text-secondary">write your script </p>
+
+<input type="text"
+id="title"
+class="form-control mb-4"
+placeholder="Story title...">
+
+<div id="output">
+ record your script...
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
